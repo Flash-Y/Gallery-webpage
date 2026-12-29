@@ -58,9 +58,14 @@ const App = () => {
 
     <div className='p-4 flex flex-wrap gap-4'>
       {ing}
+       </div>
+
+      <div className='flex justify-center items-center p-2 gap-3'>
+        <button className='bg-transparent text-amber-500 border-2  border-white/30 text-sm rounded-full px-2.5 py-0.5'>1</button>
+        <button className='bg-transparent text-amber-500 border-2  border-white/30 text-sm rounded-full px-2.5 py-0.5'>2</button>
+   
 
     </div>
-
     </div>
   )
 }
