@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
+import Img from './components/img';
 
 const App = () => {
   
@@ -8,6 +9,8 @@ const App = () => {
   const [loading, setLoading] = useState(true)
 
    const Data = async ()=>{
+    setLoading(true)
+
       const data = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=20`)
       
       setUserdata(data.data)
@@ -40,13 +43,7 @@ const App = () => {
    
      let ing = userdata.map(function(elem,idx){
         return <div key={idx}>
-          <a href={elem.url} target='_blank'>
-            <div key={elem.id} className=' overflow-hidden h-40 w-44 rounded-xl' >
-          <img className='h-full w-full object-cover ' src={elem.download_url}   loading='lazy' />
-
-        </div>
-        <h3 className='text-center py-2'>{elem.author}</h3>
-          </a>
+          <Img elem={elem}/>
         </div>
       })
 
@@ -64,6 +61,7 @@ const App = () => {
         onClick={()=>{
           if(index>1) setIndex(index-1)
         }}>Prev</button>
+        <h3>Page {index}</h3>
         <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
         onClick={()=>{
           if(index<50)setIndex(index+1)
