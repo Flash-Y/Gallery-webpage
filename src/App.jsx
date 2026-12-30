@@ -42,7 +42,7 @@ const App = () => {
         return <div key={idx}>
           <a href={elem.url} target='_blank'>
             <div key={elem.id} className=' overflow-hidden h-40 w-44 rounded-xl' >
-          <img className='h-full w-full object-cover ' src={elem.download_url}  />
+          <img className='h-full w-full object-cover ' src={elem.download_url}   loading='lazy' />
 
         </div>
         <h3 className='text-center py-2'>{elem.author}</h3>
@@ -63,11 +63,11 @@ const App = () => {
         <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
         onClick={()=>{
           if(index>1) setIndex(index-1)
-        }}>1</button>
+        }}>Prev</button>
         <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
         onClick={()=>{
           if(index<50)setIndex(index+1)
-        }}>2</button>
+        }}>Next</button>
    
 
     </div>
