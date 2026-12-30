@@ -4,10 +4,11 @@ import axios from 'axios';
 const App = () => {
   
   const[userdata,setUserdata] = useState([])
+  const[index,setIndex] = useState(1)
   const [loading, setLoading] = useState(true)
 
    const Data = async ()=>{
-      const data = await axios.get('https://picsum.photos/v2/list?page=4&limit=20')
+      const data = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=20`)
       
       setUserdata(data.data)
       setLoading(false)
@@ -15,7 +16,7 @@ const App = () => {
 
     useEffect(()=>{
       Data()
-    },[])
+    },[index])
 
  if (loading) {
     return (
@@ -54,15 +55,19 @@ const App = () => {
 
 
     <div className='bg-black overflow-auto h-screen p-4 text-white'>
-
-
     <div className='p-4 flex flex-wrap gap-4'>
       {ing}
        </div>
 
       <div className='flex justify-center items-center p-2 gap-3'>
-        <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'>1</button>
-        <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'>2</button>
+        <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
+        onClick={()=>{
+          if(index>1) setIndex(index-1)
+        }}>1</button>
+        <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
+        onClick={()=>{
+          if(index<50)setIndex(index+1)
+        }}>2</button>
    
 
     </div>
