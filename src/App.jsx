@@ -57,7 +57,9 @@ const App = () => {
        </div>
 
       <div className='flex justify-center items-center p-2 gap-3'>
-        <button className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
+        <button
+          style={{opacity :index==1?.5 : 1 }}
+        className='bg-transparent text-amber-500 border-2 cursor-pointer active:scale-98 border-white/30 text-sm rounded-full px-2.5 py-0.5'
         onClick={()=>{
           if(index>1) setIndex(index-1)
         }}>Prev</button>
